@@ -1,0 +1,72 @@
+﻿@model Injaz.Ordering.BusinessLayer.Dtos.SalesOrderDto
+@{
+    
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "SalesOrder";
+    ViewBag.View = "ItemDetails";
+    ViewBag.Logo = "";
+    ViewBag.Title = "ItemDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Item Details</h2>
+<table class="table table-striped table-bordered grid dt-responsive nowrap dataTable no-footer dtr-inline display nowrap" id="salesoedersitems_tbl">
+    <thead>
+
+        <tr>
+            <th>
+              Id
+            </th>
+            <th>
+                ItemId
+            </th>
+            <th>
+                Price
+            </th>
+            <th>
+               Serials
+            </th>
+            <th>
+                Total
+            </th>
+            <th>
+                Total
+            </th>
+
+
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.SalesDetials)
+            {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ItemId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Qty)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Price)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Serials)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Total)
+                </td>
+              
+            </tr>
+        }
+    </tbody>
+</table>
+<script>
+
+    $(document).ready(function () {
+        $('#salesoedersitems_tbl').DataTable();
+    });
+</script>

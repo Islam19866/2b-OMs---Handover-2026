@@ -1,0 +1,171 @@
+﻿@using System.Data;
+@{
+    ViewBag.Title = "ImportExcelItems";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "TargetCustomers";
+    ViewBag.View = "Upload Customer Target ";
+}
+
+<h2>Import Customer Target</h2>
+
+
+
+<style type="text/css">
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    tr:nth-of-type(odd) {
+        background: #eee;
+    }
+
+    th {
+        background: #333;
+        color: white;
+        font-weight: bold;
+    }
+
+    td, th {
+        padding: 6px;
+        border: 1px solid #ccc;
+        text-align: left;
+    }
+
+    @@media only screen and (max-width: 760px), (min-device-width: 768px) and (max-device-width: 1024px) {
+
+
+        table, thead, tbody, th, td, tr {
+            display: block;
+        }
+
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+                color: black;
+            }
+
+        tr {
+            border: 1px solid #ccc;
+        }
+
+        td {
+            border: none;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 50%;
+        }
+
+            td:before {
+                position: absolute;
+                top: 6px;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+            }
+
+
+            td:before {
+                content: attr(data-title);
+            }
+    }
+</style>
+
+
+@using (Html.BeginForm("ImportExcel", "TargetCustomers", FormMethod.Post, new { enctype = "multipart/form-data" }))
+
+{
+<table>
+    <tr><td>Target Group</td>
+        <td>
+            @Html.DropDownList("GroupId", null, htmlAttributes: new { @class = "form-control" })
+        </td>
+    </tr>
+    <tr><td>Excel file</td><td><input type="file" id="FileUpload1" name="FileUpload1" /></td></tr>
+    <tr><td></td><td><input type="submit" id="Submit" name="Submit" value="Submit" /></td></tr>
+</table>
+}
+
+<div>
+    <table class="table table-striped table-bordered table-hover grid no-footer" id="excel_tbl" role="grid" aria-describedby="sample_2_info">
+
+
+        @if (ViewBag.Error != null)
+        {
+      
+        
+        <tr>
+            <td style="color:red;">
+
+                @(ViewBag.Error != null ? ViewBag.Error.ToString() : "")
+            </td>
+
+
+
+        </tr>
+
+        }
+        else
+        {
+
+        
+        if (ViewBag.Data != null)
+        {
+            <thead>
+                <tr>
+                    @foreach (DataColumn column in (ViewBag.Data as System.Data.DataTable).Columns)
+                {
+                        <th style="background-color:dimgrey">@column.ColumnName.ToUpper()</th>
+
+
+                    }
+            </thead>
+            if ((ViewBag.Data as System.Data.DataTable).Rows.Count > 0)
+            {
+                foreach (DataRow dr in (ViewBag.Data as System.Data.DataTable).Rows)
+                {
+
+                    <tr>
+
+                        @foreach (DataColumn column in (ViewBag.Data as System.Data.DataTable).Columns)
+                        {
+                            <td data-title='@column.ColumnName'>
+
+                                @dr[column].ToString()
+                            </td>
+                        }
+
+
+
+
+                    </tr>
+
+                }
+
+            }
+            else
+            {
+                int count = (ViewBag.Data as System.Data.DataTable).Columns.Count;
+                <tr>
+
+                    <td colspan='@count' style="color:red;">
+
+                        No Data Found.
+                    </td>
+
+
+
+                </tr>
+
+            }
+
+        }
+        }
+    </table>
+
+</div>
+

@@ -1,0 +1,94 @@
+﻿@model IEnumerable<Injaz.Ordering.Context.DatabBases.BankDeposit>
+
+@{
+    ViewBag.Title = "NotPostedBankDeposits";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.View = "NotPostedBankDeposits";
+    ViewBag.Controller = "BankDeposits";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Not Posted Bank Deposit List</h2>
+
+
+<table class="table table-striped table-bordered table-hover dataTable no-footer grid">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Bank)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Amount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsPosted)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PostedDate)
+            </th>
+
+            <th>
+                Partner
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Bank.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Amount)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Description)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IsPosted)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PostedDate)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Partner.Name)
+                </td>
+                <td>
+                    @if (item.IsPosted == false|| item.IsPosted == null)
+                    {
+                        <div class="form-group" align="center">
+                            <div class="row">
+
+                                <div class="col-md-4 col-sm-12">
+                                    @Html.ActionLink(
+                            "Post Deposit",
+                            "PostDeposit",
+                            "BankDeposits",
+                            new { id = item.Id },
+                            new { @class = "btn btn-info", onclick = "return confirm('Are you sure you want post this bank deposit?')" })
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+
+
+                </td>
+            </tr>
+
+        }
+    </tbody>
+</table>

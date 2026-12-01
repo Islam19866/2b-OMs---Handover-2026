@@ -1,0 +1,125 @@
+﻿@model Injaz.Ordering.Context.DatabBases.TargetGroup
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>TargetGroup</h4>
+    <hr />
+    <dl class="dl-horizontal form-group">
+        <dt>
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Year)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Year)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Month)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Month)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CreatedDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Closed)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Closed)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ClosedDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ClosedDate)
+        </dd>
+
+        <dt>
+          Status
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TargetStatus.Name)
+        </dd>
+
+    
+
+    </dl>
+</div>
+<div class="form-group" align="center">
+    <div class="row">
+
+        <div class="col-md-4 col-sm-12">
+            @if (Model.StatusId == 1)
+            {
+                @Html.ActionLink("Activate", "ActivateTargetGroup", "TargetGroups", new { ID = Model.Id },
+                            new { @class = "btn btn-success", onclick = "return confirm('Are You Sure Activate Target Group ?')" })
+            }
+
+            @if (Model.StatusId == 2)
+            {
+                @Html.ActionLink("CalculateCustomerTarget", "CalculateCustomerTarget", "TargetGroups", new { ID = Model.Id },
+                            new { @class = "btn btn-info", onclick = "return confirm('Are You Sure Calculate Target ?')" })
+
+            }
+            @if (Model.StatusId == 3)
+            {
+                @Html.ActionLink("CalculateCustomerTarget", "CalculateCustomerTarget", "TargetGroups", new { ID = Model.Id },
+                          new { @class = "btn btn-info", onclick = "return confirm('Are You Sure Calculate Target ?')" })
+
+                
+            @Html.ActionLink("CalculateIncentives", "CalculateIncentives", "TargetGroups", new { ID = Model.Id },
+                        new { @class = "btn btn-primary", onclick = "return confirm('Are You Sure Calculate Incentives ?')" })
+
+            }
+            @if (Model.StatusId == 4)
+            {
+                @Html.ActionLink("PostIncentives", "PostIncentives", "TargetGroups", new { ID = Model.Id },
+                               new { @class = "btn btn-primary", onclick = "return confirm('Are You Sure Post Incentives ?')" })
+
+                @Html.ActionLink("RollbackCustomerIncentives", "RollbackCustomerIncentives", "TargetGroups", new { ID = Model.Id },
+                              new { @class = "btn btn-danger   ", onclick = "return confirm('Are You Sure Rollback Incentives ?')" })
+
+            }
+            
+        </div>
+
+    </div>
+</div>
+    
+<p>
+
+    @*@Html.ActionLink("CalculateCustomerTarget", "CalculateCustomerTarget", new { id = Model.Id }) |
+    @Html.ActionLink("CalculateIncentives", "CalculateIncentives", new { id = Model.Id }) |
+    @Html.ActionLink("PostIncentives", "PostIncentives", new { id = Model.Id }) |
+    @Html.ActionLink("RollbackCustomerIncentives", "RollbackCustomerIncentives", new { id = Model.Id }) |*@
+   
+    @Html.ActionLink("Back to List", "Index")
+</p>
+
+<span style="color:red">@ViewBag.ErrorMessage</span>

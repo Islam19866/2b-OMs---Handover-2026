@@ -1,0 +1,144 @@
+﻿@model Injaz.Ordering.Context.DatabBases.SubMenu
+
+@{
+    ViewBag.Title = "Create";
+}
+
+
+
+
+
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal">&times;</button>
+    <h4 class="modal-title">Create</h4>
+
+</div>
+
+@using (Html.BeginForm()) 
+{
+
+<div class="modal-body">
+    @Html.AntiForgeryToken()
+    
+    <div class="form-horizontal">
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+
+            <div class="col-md-12">
+
+                @Html.LabelFor(model => model.MenuId, "MenuId", htmlAttributes: new { @class = "control-label" })
+
+                @Html.DropDownList("MenuId", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.MenuId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+
+            <div class="col-md-12">
+
+                @Html.LabelFor(model => model.Controller, htmlAttributes: new { @class = "control-label" })
+
+                @Html.EditorFor(model => model.Controller, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Controller, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+
+            <div class="col-md-12">
+
+                @Html.LabelFor(model => model.Action, htmlAttributes: new { @class = "control-label" })
+
+                @Html.EditorFor(model => model.Action, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Action, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+
+            <div class="col-md-12">
+
+                @Html.LabelFor(model => model.EnName, htmlAttributes: new { @class = "control-label" })
+
+                @Html.EditorFor(model => model.EnName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.EnName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+
+            <div class="col-md-12">
+
+                @Html.LabelFor(model => model.ArName, htmlAttributes: new { @class = "control-label" })
+
+                @Html.EditorFor(model => model.ArName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.ArName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+
+            <div class="col-md-12">
+
+                @Html.LabelFor(model => model.OrderNumber, htmlAttributes: new { @class = "control-label" })
+
+                @Html.EditorFor(model => model.OrderNumber, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.OrderNumber, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+
+            <div class="col-md-12">
+
+                @Html.LabelFor(model => model.icon, htmlAttributes: new { @class = "control-label" })
+
+                @Html.EditorFor(model => model.icon, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.icon, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+
+            <div class="col-md-12">
+
+                @Html.LabelFor(model => model.ShowOnMenu, htmlAttributes: new { @class = "control-label" })
+
+                @Html.CheckBoxFor(model => model.ShowOnMenu)
+                @Html.ValidationMessageFor(model => model.ShowOnMenu, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+    </div>
+        
+    </div>
+	
+	<div class="modal-footer">
+        <div class="text-center">
+            <button type="submit" class="btn btn-success">Submit</button>
+          
+        </div>
+    </div>
+	
+
+}
+
+
+<script type="text/javascript">
+
+    var form = $(".form-horizontal")
+        .removeData("validator")
+        .removeData("unobtrusiveValidation");
+
+    $.validator.unobtrusive.parse(form);
+    
+
+</script>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

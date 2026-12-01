@@ -1,0 +1,44 @@
+﻿
+@model List<Injaz.Ordering.BusinessLayer.Dtos.SubMenuModel>
+
+@{
+
+
+
+
+    <div class="col-md-6">
+        <table class="table  table-bordered">
+            <thead>
+                <tr>
+
+                    <th colspan="3" class="btn-primary">Menus</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @for (int j = 0; j < Model.Count(); j++)
+                {
+                    <tr>
+                        @Html.HiddenFor(f => Model[j].EnName)
+                        @Html.HiddenFor(f => Model[j].Action)
+                        @Html.HiddenFor(f => Model[j].ArName)
+                        @Html.HiddenFor(f => Model[j].Controller)
+                        @Html.HiddenFor(f => Model[j].OrderNumber)
+                        @Html.HiddenFor(f => Model[j].Id)
+                        @Html.HiddenFor(f => Model[j].Menu)
+                        <td>@Html.CheckBoxFor(f => Model[j].Selected)</td>
+                        <td> @Model[j].EnName</td>
+                        <td>@Model[j].ArName</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+
+
+
+
+
+}
+

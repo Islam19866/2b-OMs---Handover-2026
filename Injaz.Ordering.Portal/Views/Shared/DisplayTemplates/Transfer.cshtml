@@ -1,0 +1,101 @@
+﻿@model Injaz.Ordering.BusinessLayer.Models.Transfer
+
+
+@{
+    ViewBag.Title = "Transfer";
+
+}
+
+<div class="panel invoice-panel">
+    <div class="panel-heading">
+
+     </div>
+    <div class="panel-body p20" id="invoice-item">
+        <div class="row mb30">
+            <div class="col-md-4">
+                <div class="pull-left">
+                    <h5 class="mn"> Transfer No :@Model.TransferNo</h5>
+                    <h5 class="mn"> Shipped Date :@Model.ShippedDate</h5>
+                    <h5 class="mn"> Received Date :@Model.ReceivedDate</h5>
+                    <h5 class="mn"> Warehouse From :@Model.FromWarehouse</h5>
+                    <h5 class="mn"> Warehouse To :@Model.ToWarehouse</h5>
+
+                </div>
+            </div>
+           
+           
+        </div>
+        <div class="row" id="invoice-info">
+
+            <div class="col-md-6">
+                <div class="panel panel-alt">
+                    <div class="panel-heading">
+                        <span class="panel-title"> <i class="fa fa-info"></i>Transfer Details: </span>
+                        <div class="panel-btns pull-right ml10"> </div>
+                    </div>
+                 
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="invoice-table">
+            <div class="col-md-12">
+                <table class="table table-striped table-condensed">
+                    <tr>
+                        <th>
+                            Item Code
+                        </th>
+                        <th>
+                            Item Name
+                        </th>
+                        <th>
+                            Qty
+                        </th>
+
+                    </tr>
+
+                    @foreach (var item in Model.TransferLines)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ItemId)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ItemName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Qty)
+                            </td>
+                        </tr>
+                    }
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="row" id="invoice-footer">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <table class="table" id="invoice-summary">
+                    <thead>
+                        <tr>
+                            <th>
+                                <b>No.of Items:</b>
+                            </th>
+                            <th>@Model.TransferLines.Count()</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <b>Total Quantities</b>
+                            </td>
+                            <td>@Model.TransferLines.Sum(model => model.Qty)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+</div>

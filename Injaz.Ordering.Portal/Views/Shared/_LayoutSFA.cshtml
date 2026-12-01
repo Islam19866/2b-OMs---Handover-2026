@@ -1,0 +1,399 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!-- Meta, title, CSS, favicons, etc. -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title> 2b OMS </title>
+    <!-- DataTable -->
+    <link href=@Url.Content("~/Content/vendors/datatables.net/css/jquery.dataTables.min.css") rel="stylesheet" />
+    <link href=@Url.Content("~/Content/vendors/datatables.net/css/buttons.dataTables.min.css") rel="stylesheet" />
+    <!-- Bootstrap -->
+    <link href=@Url.Content("~/Content/vendors/bootstrap/dist/css/bootstrap.min.css") rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href=@Url.Content("~/Content/vendors/font-awesome/css/font-awesome.min.css") rel="stylesheet">
+    <!-- NProgress -->
+    <link href=@Url.Content("~/Content/vendors/nprogress/nprogress.css") rel="stylesheet">
+    <!-- jQuery custom content scroller -->
+    <link href=@Url.Content("~/Content/vendors/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.min.css") rel="stylesheet" />
+
+    <!-- Custom Theme Style -->
+    <link href=@Url.Content("~/Content/build/css/custom.css") rel="stylesheet">
+
+    <link href=@Url.Content("~/Content/vendors/datatables.net-bs/css/dataTables.bootstrap.min.css") rel="stylesheet">s
+
+    <!-- bootstrap-daterangepicker -->
+    <link href=@Url.Content("~/Content/vendors/bootstrap-daterangepicker/daterangepicker.css") rel="stylesheet">
+    <!-- bootstrap-datetimepicker -->
+    <link href=@Url.Content("~/Content/vendors/bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.css") rel="stylesheet">
+    <!-- bootstrap-select -->
+    <link href=@Url.Content("~/Content/bootstrap-select.css") rel="stylesheet">
+    <!-- bootstrap-select -->
+    <link href=@Url.Content("~/Content/bootstrap-select.css.map") rel="stylesheet">
+
+    <style type="text/css">
+        .dropdown-submenu:hover > .dropdown-menu {
+            display: none;
+        }
+
+        .text-danger {
+            color: red;
+        }
+
+        .customerAtt {
+            widows: 50px;
+            height: 40px;
+        }
+    </style>
+    <style>
+        .table {
+            width: 100%;
+        }
+    </style>
+
+</head>
+
+<body class="nav-md">
+    <div class="container body">
+        <div class="main_container">
+            <div class="col-md-3 left_col menu_fixed">
+                <div class="left_col scroll-view">
+                    <div class="navbar nav_title" style="border: 0;">
+
+                        <a href="@Url.Action("Index","Home")" class="site_title">
+                            @* <img src=@Url.Content("~/Content/images/EtisalLogo.png") />*@
+                            @*<i class="fa fa-paw websiteLogo"></i>*@
+                            <span class="websiteName">2b OMS</span>
+                        </a>
+                    </div>
+
+                   
+                    <br />
+
+                    <!-- sidebar menu -->
+                    <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+                        <div class="menu_section">
+                            <h3>2b OMS</h3>
+                            <ul class="nav side-menu">
+                                <!-- DOC: To remove the search box from the sidebar you just need to completely remove the below "sidebar-search-wrapper" LI element -->
+                                <!-- DOC: This is mobile version of the horizontal menu. The desktop version is defined(duplicated) in the header above -->
+                                @if (User.Identity.IsAuthenticated)
+                                {
+
+                                    <li class="classic-menu-dropdown ">
+                                        <a href="@Url.Action("Index","Home")">
+                                            Home Page <span class="">
+                                            </span>
+                                        </a>
+                                    </li>
+                                    @*<li><a href="@Url.Action("Index","Home")">Home Page <span class="fa fa-home"></span></a></li>*@
+
+                                    foreach (var item in (List<Injaz.Ordering.BusinessLayer.Dtos.MenuModel>)ViewBag.Menus)
+                                    {
+                                        <li>
+                                            <a><i class="@item.Icon"></i> @item.EnName <span class="fa fa-chevron-down"></span></a>
+                                            <ul class="nav child_menu">
+                                                @foreach (var sub in item.SubMenus)
+                                                {
+                                                    // <li><a href="@Url.Action(sub.Action,sub.Controller)">@sub.EnName</a></li>
+                                                    <li class="active">
+                                                        <a href="@Url.Action(sub.Action,sub.Controller)" class="menu-item-link">
+                                                            @*<i class="fa fa-dot-circle-o"></i>*@
+                                                            @sub.EnName
+                                                        </a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+
+                                }
+                            </ul>
+                        </div>
+
+
+                    </div>
+                   
+                </div>
+            </div>
+
+            <!-- top navigation -->
+            <div class="top_nav">
+                <div class="nav_menu">
+                    <nav>
+                        <div class="nav toggle">
+                            <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                        </div>
+                        <ul class="nav navbar-nav navbar-right">
+
+                            <li class="">
+                                <a href="javascript:;" class="user-profile dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                                    @*<img src="images/img.jpg" alt="">*@
+                                    @if (User.Identity.IsAuthenticated)
+                                    {
+
+                                        <span>@ViewBag.Username</span>
+                                    }
+
+
+                                    <span class=" fa fa-angle-down"></span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-usermenu pull-right">
+                                    <li><a href="@Url.Action("LogOff","Account")"><i class="fa fa-sign-out pull-right"></i> Log Out</a></li>
+                                </ul>
+                            </li>
+
+                        </ul>
+                    </nav>
+                </div>
+                
+            </div>
+           
+            <!-- /top navigation -->
+            <!-- page content -->
+            <div class="right_col" role="main" id="main">
+
+                @RenderBody();
+                
+
+
+              
+            <!-- /page content -->
+            <!-- footer content -->
+            <footer>
+                <div class="pull-right">
+                    2b OMS  - by Injaz Solutions <a>Sales@injaz-soft.com</a>
+                </div>
+                <div class="clearfix"></div>
+            </footer>
+            <!-- /footer content -->
+        </div>
+    </div>
+   </div>
+    @Scripts.Render(@Url.Content("~/bundles/jquery"))
+    @Scripts.Render(@Url.Content("~/bundles/jqueryval"))
+    <script src=@Url.Content("~/Content/Scripts/jquery.unobtrusive-ajax.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/bootstrap-daterangepicker/daterangepicker.js")></script>
+    <!-- bootstrap-datetimepicker -->
+    <script src=@Url.Content("~/Content/vendors/moment/min/moment.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js")></script>
+
+    
+
+
+    <script type="text/javascript">
+
+        $('.date').datetimepicker({
+            showTodayButton: true,
+            format: 'YYYY-MM-DD',
+            showClose: true,
+            showClear: true,
+            toolbarPlacement: 'bottom',
+            //minDate: moment(),
+            stepping: 15
+        });
+
+         
+
+        $('.date #yearOnly').datetimepicker({
+            showTodayButton: true,
+            format: 'YYYY',
+            showClose: true,
+            showClear: true,
+            toolbarPlacement: 'bottom',
+            //minDate: moment(),
+            stepping: 15
+        });
+
+        $('.date #monthOnly').datetimepicker({
+            showTodayButton: true,
+            format: 'MM',
+            showClose: true,
+            showClear: true,
+            toolbarPlacement: 'bottom',
+            //minDate: moment(),
+            stepping: 15
+        });
+        $('.date #month').datetimepicker({
+            showTodayButton: true,
+            format: 'YYYY-MM',
+            showClose: true,
+            showClear: true,
+            toolbarPlacement: 'bottom',
+            //minDate: moment(),
+            stepping: 15
+        });
+
+        $(function () {
+            // Initialize numeric spinner input boxes
+            //$(".numeric-spinner").spinedit();
+            // Initialize modal dialog
+            // attach modal-container bootstrap attributes to links with .modal-link class.
+            // when a link is clicked with these attributes, bootstrap will display the href content in a modal dialog.
+            $('body').on('click', '.modal-link', function (e) {
+                e.preventDefault();
+                $(this).attr('data-target', '#modal-container');
+                $(this).attr('data-toggle', 'modal');
+            });
+            // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+            $('body').on('click', '.modal-close-btn', function () {
+                $('#modal-container').modal('hide');
+            });
+            //clear modal cache, so that new content can be loaded
+            $('#modal-container').on('hidden.bs.modal', function () {
+                $(this).removeData('bs.modal');
+            });
+            $('#CancelModal').on('click', function () {
+                return false;
+            });
+
+            //$('#modal-container').on('shown.bs.modal', function () {
+            //    $(this).find('.modal-dialog').css({
+            //        width: 'auto',
+            //        height: 'auto',
+            //        'max-height': '100%'
+            //    });
+            //});
+        });
+    </script>
+
+    <!-- jQuery -->
+    <script src=@Url.Content("~/Content/vendors/jquery/dist/jquery.min.js")></script>
+    @Scripts.Render("~/bundles/jqueryval")
+    <!-- Bootstrap -->
+
+    <script src=@Url.Content("~/Content/vendors/bootstrap/dist/js/bootstrap.min.js")></script>
+    <!-- FastClick -->
+    <script src=@Url.Content("~/Content/vendors/fastclick/lib/fastclick.js")></script>
+    <!-- NProgress -->
+    <script src=@Url.Content("~/Content/vendors/nprogress/nprogress.js")></script>
+    <!-- jQuery custom content scroller -->
+    <script src=@Url.Content("~/Content/vendors/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js")></script>
+    <!--chart-->
+    <script src=@Url.Content("~/Content/vendors/Chart.js/dist/Chart.min.js")></script>
+    <!-- Custom Theme Scripts -->
+    <script src=@Url.Content("~/Content/build/js/custom.js")></script>
+    <!--main js file-->
+    <script src=@Url.Content("~/Content/build/js/main.js")></script>
+    <!-- Datatables -->
+    <script src=@Url.Content("~/Content/vendors/datatables.net/js/jquery.dataTables.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/datatables.net-bs/js/dataTables.bootstrap.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/Chart.js/dist/Chart.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/datatables.net/js/jquery.dataTables.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/datatables.net-buttons/js/dataTables.buttons.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/datatables.net-buttons/js/buttons.flash.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/jszip/dist/jszip.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/pdfmake/build/pdfmake.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/pdfmake/build/vfs_fonts.js")></script>
+    <script src=@Url.Content("~/Content/vendors/datatables.net-buttons/js/buttons.html5.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/datatables.net-buttons/js/buttons.print.min.js")></script>
+    <!-- jQuery Sparklines -->
+    <script src=@Url.Content("~/Content/vendors/jquery-sparkline/dist/jquery.sparkline.min.js")></script>
+    <!-- Flot -->
+    <script src=@Url.Content("~/Content/vendors/Flot/jquery.flot.js")></script>
+    <script src=@Url.Content("~/Content/vendors/Flot/jquery.flot.pie.js")></script>
+    <script src=@Url.Content("~/Content/vendors/Flot/jquery.flot.time.js")></script>
+    <script src=@Url.Content("~/Content/vendors/Flot/jquery.flot.stack.js")></script>
+    <script src=@Url.Content("~/Content/vendors/Flot/jquery.flot.resize.js")></script>
+    <!-- Flot plugins -->
+    <script src=@Url.Content("~/Content/vendors/flot.orderbars/js/jquery.flot.orderBars.js")></script>
+    <script src=@Url.Content("~/Content/vendors/flot-spline/js/jquery.flot.spline.min.js")></script>
+    <script src=@Url.Content("~/Content/vendors/flot.curvedlines/curvedLines.js")></script>
+
+    <script src=@Url.Content("~/Content/Scripts/bootstrap-select.js")></script>
+    <script src=@Url.Content("~/Content/Scripts/bootstrap-select.js.map")></script>
+
+    <!-- DateJS -->
+    <script src="~/Content/vendors/DateJS/build/date.js"></script>
+    <script>
+        function printDiv(divname) {
+            debugger;
+
+            $.ajax({
+                url: "../../print.html",
+                context: document.body,
+                success: function (response) {
+                    debugger;
+
+                    var divToPrint = document.getElementById(divname);
+                    response = response.replace("<div><!--THIS DATA SHOULD BE REPLACED--></div>", divToPrint.innerHTML);
+                    var newWin = window.open('', 'Print-Window');
+
+                    newWin.document.open();
+
+                    newWin.document.write(response);
+
+                    newWin.document.close();
+
+                    setTimeout(function () { newWin.close(); }, 10);
+
+                    //$("#yourDiv").html(response);
+                }
+            });
+
+
+
+        }
+        function setDataTable() {
+
+            $('.grid').attr("width", "100%");
+
+            $('.grid').DataTable({
+
+                dom: 'Bfrtip',
+                buttons: [
+                     
+                    'csv', 'excel', 'pdf', 'print', 'copy'
+                ],
+                "scrollX": true
+            });
+        }
+        function setDataTable1() {
+            $('.grid').dataTable({
+                "pagingType": "full_numbers",
+                "scrollX": true,
+                "aoColumnDefs": [{
+                    'bSortable': false,
+                    'aTargets': [-1]
+                }],
+                "oLanguage": {
+                    "oPaginate": {
+                        "sPrevious": "",
+                        "sNext": ""
+                    }
+                },
+                "iDisplayLength": 5,
+                "aLengthMenu": [
+                    [5, 10, 25, 50, -1],
+                    [5, 10, 25, 50, "All"]
+                ],
+                "sDom": '<"dt-panelmenu clearfix"lfr>t<"dt-panelfooter clearfix"ip>',
+                buttons: [
+                    {
+                        extend: 'print',
+                        exportOptions: {
+                            columns: [0, 1, 5]
+                        }
+                    },
+                    'csv', 'excel', 'pdf', 'print' ,'copy'
+                ]
+
+            });
+        }
+        $(document).ready(function () {
+            setDataTable();
+        });
+
+
+    </script>
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
+
+
+

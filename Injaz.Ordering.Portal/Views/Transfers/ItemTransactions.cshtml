@@ -1,0 +1,93 @@
+﻿
+@{
+    ViewBag.Title = "ItemTransactions";
+}
+
+<div class="panel">
+    <div class="panel-heading">
+        <div class="panel-title hidden-xs">
+            <span class="glyphicon glyphicon-tasks"></span>Item Transactions
+        </div>
+    </div>
+    <div class="panel-body">
+
+        @using (Ajax.BeginForm("GetItemTransactions", "Transfers", new AjaxOptions { UpdateTargetId = "StockDiv", HttpMethod = "GET", InsertionMode = InsertionMode.Replace, LoadingElementId = "LoadDiv", OnComplete = "Complete", OnSuccess = "setDataTable()" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true)
+            <div class="form-group row">
+
+                <div class="col-md-1">
+                    Warehouse
+                </div>
+                <div class="col-md-3">
+                    @*<input type="hidden" value="0" name="page" />*@
+                    <select class="form-control js-example-basic-single" name="WarehouseId" data-val="true" data-val-required="Required">
+                        @*<option value="">Select One</option>*@
+                        @foreach (var item in (SelectList)ViewBag.Warehouses)
+                        {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+                    @*@Html.DropDownList("WarehouseId", (SelectList)ViewBag.Warehouses, new {@class="form-control",data-val-required="Required" })*@
+
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-1">
+                    Item
+                </div>
+                <div class="col-md-3">
+                    @*<input type="hidden" value="0" name="page" />*@
+                    <select class="form-control js-example-basic-single" name="ItemId" data-val="true">
+                        <option value="">Select One</option>
+                        @foreach (var item in (SelectList)ViewBag.Items)
+                        {
+                            <option value="@item.Value">@item.Text </option>
+                        }
+                    </select>
+                    @*@Html.DropDownList("WarehouseId", (SelectList)ViewBag.Warehouses, new {@class="form-control",data-val-required="Required" })*@
+
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-1">
+                    Transaction No.
+                </div>
+                <div class="col-md-3">
+                    <input type="text"  name="TransactionNo" class="form-control"  />
+
+                </div>
+             </div>
+                <br />
+                <br />
+                <div class="col-md-1">
+                    <input type="submit" value="Search" class="btn btn-primary" />
+                </div>
+           
+
+        }
+    </div>
+    <div id="LoadDiv" class="text-center">
+        <img src="~/Content/images/ajax-loader.gif" />
+    </div>
+    <div id="StockDiv" class="panel-body">
+
+
+    </div>
+</div>
+
+
+@section Scripts{
+
+
+    <script src="~/Content/Js/jquery.unobtrusive-ajax.min.js"></script>
+    <script>
+        $(document).ready(function () { $('#LoadDiv').hide(); });
+        function Complete() {
+            $("#loadDiv").hide();
+        }
+
+    </script>
+}
+

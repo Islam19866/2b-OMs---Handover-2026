@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Injaz.Ordering.Context.DatabBases.WarehouseTransaction>
+
+@{
+    
+    Layout =null;
+}
+<table class="table table-striped table-bordered table-hover dataTable no-footer grid" role="grid" aria-describedby="sample_2_info">
+
+    <thead>
+        <tr>
+            <th>
+                Transaction Type
+            </th>
+            <th>
+                Transaction Date
+            </th>
+            <th>
+                User
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ItemCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Item.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.WarehouseCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Warehouse.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Qty)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Ref)
+            </th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.WarehouseTransactionType.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AspNetUser.Name)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.ItemCode)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.WarehouseCode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Warehouse.Name)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Qty)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ref)
+            </td>
+
+        </tr>
+        }
+    </tbody>
+</table>

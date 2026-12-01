@@ -1,0 +1,38 @@
+﻿@model Injaz.Ordering.Context.DatabBases.RolesAction
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "RolesActions";
+    ViewBag.View = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>RolesAction</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+          Role
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AspNetRole.Name)
+        </dd>
+
+        <dt>
+           Action
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.WorkflowAction.Name)
+        </dd>
+
+    </dl>
+</div>
+<p>
+   
+    @Html.ActionLink("Back to List", "Index")
+</p>

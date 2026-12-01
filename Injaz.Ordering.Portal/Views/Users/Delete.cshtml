@@ -1,0 +1,35 @@
+﻿@model Injaz.Ordering.Portal.Models.RegisterViewModel
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal">&times;</button>
+    <h4 class="modal-title">Delete User</h4>
+
+</div>
+
+
+<div>
+
+
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="modal-body">
+            <h3>Are You Sure ?
+            </h3>
+
+
+        </div>
+
+        <div class="modal-footer">
+            <input type="submit" value="Yes" class="btn btn-danger" />
+            <input type="button" value="No" class="btn btn-success  modal-close-btn" />
+        </div>
+
+
+    }
+</div>

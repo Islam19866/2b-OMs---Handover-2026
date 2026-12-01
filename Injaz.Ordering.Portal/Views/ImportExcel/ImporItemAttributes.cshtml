@@ -1,0 +1,108 @@
+﻿@using System.Data;
+@{
+    ViewBag.Title = "ImportExcel";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Import Items Attributes Excel</h2>
+
+
+
+<style type="text/css">
+
+
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    tr:nth-of-type(odd) {
+        background: #eee;
+    }
+
+    th {
+        background: #333;
+        color: white;
+        font-weight: bold;
+    }
+
+    td, th {
+        padding: 6px;
+        border: 1px solid #ccc;
+        text-align: left;
+    }
+
+    @@media only screen and (max-width: 760px), (min-device-width: 768px) and (max-device-width: 1024px) {
+
+
+        table, thead, tbody, th, td, tr {
+            display: block;
+        }
+
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+                color: black;
+            }
+
+        tr {
+            border: 1px solid #ccc;
+        }
+
+        td {
+            border: none;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 50%;
+        }
+
+            td:before {
+                position: absolute;
+                top: 6px;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+            }
+
+
+            td:before {
+                content: attr(data-title);
+            }
+    }
+</style>
+
+
+@using (Html.BeginForm("ImporItemAttributes", "ImportExcel", FormMethod.Post, new { enctype = "multipart/form-data" }))
+
+{
+<table>
+    <tr><td>Excel file</td><td><input type="file" id="FileUpload1" name="FileUpload1" /></td></tr>
+    <tr><td>Arabic Attributes</td><td>
+        @*<input type="checkbox" id="IsArabic" name="IsArabic" />*@
+         @Html.CheckBox("IsArabic")
+         </td></tr>
+
+    <tr><td></td><td><input type="submit" id="Submit" name="Submit" value="Submit" /></td></tr>
+</table>
+}
+
+<div>
+
+    @if (ViewBag.Error != null)
+    {
+        @(ViewBag.Error != null ? ViewBag.Error.ToString() : "")
+    }
+
+</div>
+<script>
+
+    $(document).ready(function () {
+        $('#excel_tbl').DataTable({
+            "order": [[1, "desc"]]
+        });
+    });
+</script>

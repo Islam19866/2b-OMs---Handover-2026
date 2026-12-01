@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Injaz.Ordering.Context.DatabBases.CustomerTransaction>
+
+@{
+    ViewBag.Title = "Customer Transactions";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Customer Transactions</h2>
+
+<table class="table table-striped table-bordered table-hover dataTable no-footer grid">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Customer.Code)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Customer.ShopName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Amount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Ref)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AspNetUser.Name)
+            </th>
+
+            <th>
+                Transaction Type
+            </th>
+       
+        </tr>
+</thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Customer.Code)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Customer.ShopName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ref)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AspNetUser.Name)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerTransactionType.Name)
+            </td>
+
+        </tr>
+        }
+    </tbody>
+</table>

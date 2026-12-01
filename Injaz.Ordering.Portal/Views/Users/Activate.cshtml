@@ -1,0 +1,56 @@
+﻿@model  Injaz.Ordering.BusinessLayer.Dtos.AccountModel
+
+@{
+    ViewBag.Title = "Activate";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Controller = "Users";
+    ViewBag.View = "Activate";
+    //ViewBag.Logo = "f0a32-sales-buzz-logo.jpg";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal">&times;</button>
+    <h4 class="modal-title">Activate User</h4>
+
+</div>
+
+
+<div>
+
+
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="modal-body">
+
+            @if (Model.Active.Value)
+            {
+            <h3>Activate User?</h3>
+            }
+            else
+            {
+            <h3>DeActivate User?</h3>
+
+               
+
+            }
+
+
+
+        </div>
+
+        <div class="modal-footer">
+            <input type="submit" value="Yes" class="btn btn-danger" />
+            @*<input type="button" value="No" class="btn btn-success  modal-close-btn" />*@
+        </div>
+
+
+    }
+</div>
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+

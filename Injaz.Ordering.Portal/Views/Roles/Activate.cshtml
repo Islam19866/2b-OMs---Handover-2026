@@ -1,0 +1,54 @@
+﻿@model Injaz.Ordering.Context.DatabBases.AspNetRole
+
+@{
+    ViewBag.Title = "Activate";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "Roles";
+    ViewBag.View = "Activate";
+    ViewBag.Logo = "f0a32-sales-buzz-logo.jpg";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal">&times;</button>
+    <h4 class="modal-title">Activate Role</h4>
+
+</div>
+
+
+<div>
+
+
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="modal-body">
+
+            @if (Model.Active.Value)
+            {
+                <h3>Activate Role?</h3>
+            }
+            else
+            {
+                <h3>Activate Role?</h3>
+
+                if ((bool)ViewBag.UsersExist)
+                {
+                    <h2>Kindly note that there are users related with this role</h2>
+                }
+
+            }
+
+
+
+        </div>
+
+        <div class="modal-footer">
+            <input type="submit" value="Yes" class="btn btn-danger" />
+            <input type="button" value="No" class="btn btn-success  modal-close-btn" />
+        </div>
+
+
+    }
+</div>

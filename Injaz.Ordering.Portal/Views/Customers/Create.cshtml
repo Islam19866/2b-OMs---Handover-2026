@@ -1,0 +1,213 @@
+﻿@model Injaz.Ordering.Context.DatabBases.Customer
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "Customers";
+    ViewBag.View = "Create";
+
+}
+
+<h2>Create</h2>
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+    <div class="form-horizontal">
+        <h4>Customer</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @*<div class="form-group">
+            @Html.LabelFor(model => model.Code, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Code, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Code, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ShopName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ShopName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.ShopName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OwnerName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.OwnerName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.OwnerName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.NationalId, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.NationalId, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.NationalId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Mobile, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Mobile, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Mobile, "", new { @class = "text-danger" })
+            </div>
+        </div>
+       
+        <div class="form-group">
+            @Html.LabelFor(model => model.Location, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Location, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Location, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PartnerId, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+               @Html.DropDownList("PartnerId", null, htmlAttributes: new { @class = "form-control js-example-basic-single" })
+                @Html.ValidationMessageFor(model => model.PartnerId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+      
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Address, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+       
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IsConfirmed, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="checkbox">
+                    @Html.EditorFor(model => model.IsConfirmed)
+                    @Html.ValidationMessageFor(model => model.IsConfirmed, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IsActive, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="checkbox">
+                    @Html.CheckBoxFor(model => model.IsActive, htmlAttributes: new { @checked = true })
+                    @Html.ValidationMessageFor(model => model.IsActive, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SalesRepId, "SalesRepId", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("SalesRepId", null, "Choose SalesRep ....", htmlAttributes: new { @class = "form-control js-example-basic-single" })
+                @Html.ValidationMessageFor(model => model.SalesRepId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.RegionId, "RegionId", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("RegionId", null, "Choose Region ....", htmlAttributes: new { @class = "form-control js-example-basic-single", @onchange = "GetRegionGov(this.value)" })
+                @Html.ValidationMessageFor(model => model.RegionId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.GovernrateId, "GovernrateId", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("GovernrateId", null, "Choose Governrate ....", new { @class = "form-control js-example-basic-single", @onchange = "GetGovArea(this.value)" })
+                @*@Html.DropDownList("GovernrateId", null, "Choose Governrate ....", htmlAttributes: new { @class = "form-control js-example-basic-single" })*@
+                @Html.ValidationMessageFor(model => model.GovernrateId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.AreaId, "AreaId", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("AreaId", null, "Choose Area ....", htmlAttributes: new { @class = "form-control js-example-basic-single" })
+                @Html.ValidationMessageFor(model => model.AreaId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+       
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CustomerTypeId, "CustomerTypeId", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("CustomerTypeId", null, "Choose Customer Type ....", htmlAttributes: new { @class = "form-control js-example-basic-single" })
+                @Html.ValidationMessageFor(model => model.CustomerTypeId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+@section Scripts
+{
+    @Scripts.Render("~/bundles/jqueryval")
+}
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+<script>
+    function GetRegionGov(val) {
+        
+        debugger;
+        $('#GovernrateId').empty();
+        $.ajax({
+            type: "post",
+            url: '@Url.Action("GetRegionGov", "Customers")',
+            data: { regionID: val },
+            datatype: "json",
+            traditional: true,
+            success: function (data) {
+                debugger;
+                var gov = $('#GovernrateId');
+                var govselect = "<select id='GovernrateId'>";
+                govselect = govselect + '<option value="">--Select--</option>';
+                for (var i = 0; i < data.length; i++) {
+                    gov.append($('<option></option>').text(data[i].Text).val(data[i].Value));
+                }
+                debugger;
+                $('#GovernrateId').addClass("form-control");
+                $('#GovernrateId').select2();
+
+            }
+        });
+    }
+    function GetGovArea(val) {
+
+        debugger;
+        $('#AreaId').empty();
+        $.ajax({
+            type: "post",
+            url: '@Url.Action("GetGovArea", "Customers")',
+            data: { govid: val },
+            datatype: "json",
+            traditional: true,
+            success: function (data) {
+                debugger;
+                var areas = $('#AreaId');
+                var areaselect = "<select id='DistrictID'>";
+                areaselect = areaselect + '<option value="">--Select--</option>';
+                for (var i = 0; i < data.length; i++) {
+                    areas.append($('<option></option>').text(data[i].Text).val(data[i].Value));
+                }
+                debugger;
+                $('#AreaId').addClass("form-control");
+                $('#AreaId').select2();
+
+            }
+        });
+    }
+</script>

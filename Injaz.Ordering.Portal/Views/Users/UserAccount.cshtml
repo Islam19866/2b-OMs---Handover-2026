@@ -1,0 +1,125 @@
+﻿@model IEnumerable<Injaz.Ordering.BusinessLayer.Dtos.AccountModel>
+
+@{
+    ViewBag.Title = "Index";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "Users";
+    ViewBag.View = "Index";
+    //ViewBag.Logo = "f0a32-sales-buzz-logo.jpg";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="x_title">
+    <h2>Users Managment</h2>
+
+    <div class="clearfix"></div>
+</div>
+<div class="x_content">
+
+
+
+
+    <table class="table grid table-striped table-bordered dt-responsive nowrap dataTable no-footer dtr-inline">
+
+        <thead>
+            <tr>
+                <th>
+                    Name
+                </th>
+
+
+                <th>
+                    User Name
+                </th>
+
+
+
+                <th>
+
+                </th>
+
+                <th>
+
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.UserName)
+                    </td>
+
+                    <td width="5%">
+                        <a href="@Url.Action("ResetPassword",new { id=item.Id })" class="btn btn-round btn-warning " data-toggle="tooltip" title=" Change Password"> <i class="glyphicon glyphicon-lock"></i>Change Password</a>
+                    </td>
+
+
+
+
+
+                </tr>
+            }
+        </tbody>
+
+
+
+    </table>
+
+</div>
+
+<div class="modal fade" id="modal-container" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script type="text/javascript" src="~/Content/assets/admin/pages/scripts/table-advanced.js"></script>
+<script>
+    $(function () {
+        // Initialize numeric spinner input boxes
+        //$(".numeric-spinner").spinedit();
+        // Initialize modal dialog
+        // attach modal-container bootstrap attributes to links with .modal-link class.
+        // when a link is clicked with these attributes, bootstrap will display the href content in a modal dialog.
+        $('body').on('click', '.modal-link', function (e) {
+            debugger;
+            e.preventDefault();
+            $(this).attr('data-target', '#modal-container');
+            $(this).attr('data-toggle', 'modal');
+        });
+        // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+        $('body').on('click', '.modal-close-btn', function () {
+            debugger;
+            $('#modal-container').modal('hide');
+        });
+        //clear modal cache, so that new content can be loaded
+        $('#modal-container').on('hidden.bs.modal', function () {
+            debugger;
+            $(this).removeData('bs.modal');
+        });
+        $('#CancelModal').on('click', function () {
+            debugger;
+            return false;
+        });
+
+        //$('#modal-container').on('shown.bs.modal', function () {
+        //    $(this).find('.modal-dialog').css({
+        //        width: 'auto',
+        //        height: 'auto',
+        //        'max-height': '100%'
+        //    });
+        //});
+    });
+</script>

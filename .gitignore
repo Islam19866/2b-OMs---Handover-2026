@@ -1,0 +1,41 @@
+## Build results
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+Publish/
+
+## Visual Studio
+.vs/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+## NuGet
+packages/
+*.nupkg
+**/project.lock.json
+**/project.fragment.lock.json
+**/artifacts/
+
+## Other
+*.pdb
+*.cache
+*.dll.config
+*.exe.config
+*.log
+Thumbs.db
+Desktop.ini
+
+## Live credentials (connection strings, auth passwords, service accounts)
+Injaz.Ordering.Portal/Web.config
+Injaz.Ordering.Integration/App.config
+Injaz.Ordering.Context/App.Config
+*firebase-adminsdk*.json
+*.pfx
+*.pem

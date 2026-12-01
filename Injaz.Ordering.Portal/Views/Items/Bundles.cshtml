@@ -1,0 +1,105 @@
+﻿@model IEnumerable<Injaz.Ordering.Context.DatabBases.Item>
+
+@{
+    ViewBag.Title = "Bundles";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "Items";
+    ViewBag.View = "Bundles";
+}
+
+
+<br>
+<h3> Bundles List </h3>
+<a href="@Url.Action("BundleCreate")" class="btn btn-round btn-primary " data-toggle="tooltip" title="Add"> <i class="glyphicon glyphicon-plus"></i> Add</a>
+ 
+ <table class="table table-striped table-bordered table-hover dataTable no-footer grid" id="items_tbl" role="grid" aria-describedby="sample_2_info">
+                        <thead>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Code)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Name)
+                                </th>
+
+                                <th>
+                                    Brand Name
+                                </th>
+                                <th>
+                                    Category Name
+                                </th>
+                                <th>
+                                  Created Date
+                                </th>
+                                <th>
+                                    Price
+                                </th>
+                                <th>
+                                    Expiration Date
+                                </th>
+                                <th></th>
+                                <th></th>
+
+                                <th></th>
+                            </tr>
+                        <tbody id="GridBody">
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Code)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Name)
+                                    </td>
+
+                                    @*<td>
+                                        <img src="@Url.Content(item.ImagePath)" alt="Image Preview" style="width: 150px; " />
+                                    </td>*@
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Brand.Name)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ItemCategory.Name)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.CreatedDate)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Price)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ExpireDate)
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("BundleEdit",new { id=item.Code })" class="btn btn-round btn-info " data-toggle="tooltip" title="Edit"> <i class="glyphicon glyphicon-edit"></i> Edit</a>
+
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("ItemDetails",new { code=item.Code })" class="btn btn-round btn-success " data-toggle="tooltip" title="Details"> <i class="glyphicon glyphicon-eye-open"></i> Details</a>
+                                    </td>
+                                    <td>
+                                        @if (item.IsBundle == true)
+                                        {
+
+                                            <a href="@Url.Action("Index","BundelItems",new { code=item.Code })" class="btn btn-round btn-success " data-toggle="tooltip" title=" Bundel Items"> <i class="glyphicon glyphicon-eye-open"></i> Bundel Items</a>
+
+                                        }
+                                       
+                                        @if (item.IsBundle == false)
+                                        {
+
+                                            <span></span>
+
+                                        }
+
+                                        
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+          
+

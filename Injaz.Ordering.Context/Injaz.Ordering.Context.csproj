@@ -1,0 +1,418 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{098D0D9F-8644-4B8B-9B65-9DA1A5AFF710}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Injaz.Ordering.Context</RootNamespace>
+    <AssemblyName>Injaz.Ordering.Context</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|Any CPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|Any CPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutoMapper, Version=6.1.1.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.6.1.1\lib\net45\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DatabBases\ActionReason.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ActionsLog.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Advertisement.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ApplicationConfig.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ApplicationConfig1.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\AppSetting.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Area.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\AspNetRole.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\AspNetUser.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\AspNetUserClaim.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\AspNetUserLogin.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Attribute.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Bank.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\BankDeposit.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Banner.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Brand.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\BundelItem.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\CancelReason.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Compensation.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\CompensationLine.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\CompensationLineResult.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Coupon.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\CreditNote.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\cust10032022.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Customer.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\customersBackup0903.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\CustomersCopy.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\CustomerTransaction.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\CustomerTransactionType.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\CustomerType.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\CustTmp.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\DataLog.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Deal.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\DealCondition.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\DealsResult.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\DealType.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\DeliveryStatus.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\DiscountType.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\DuplicateTransaction.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\DuplicateTransactions2.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ExceptionLog.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Governrate.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Item.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ItemAttribute.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ItemCategory.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ItemColor.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ItemDiscount.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ItemImage.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ItemModel.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Items05102021.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\items4012021.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ItemScoring.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\ItemTemp.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Menu.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Notification.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Partner.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\partner2.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\PriceList.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\P_CustomerTargets_Result.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\RecalculateStock_Result.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Region.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\RemoveDuplacateTransactions_Result.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\RequestLog.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\RequestLog1.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\RolesAction.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\SalesDetial.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\salesDetials_Copy.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Salesleorder_Copy.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\SalesOrder.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\SalesStatus.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\SFA.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SFA.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\SFA.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\SFA.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SFA.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\SubMenu.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\TargetCustomer.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\TargetGroup.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\TargetIncentive.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\TargetSalesPerson.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\TargetStatus.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\TargetType.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\TransTemp.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\UserFavourite.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Warehouse.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\warehousestoccopy.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\WarehouseStock.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\WarehouseTransaction.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\WarehouseTransactionType.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\WF_Steps.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\whstockbukup1708.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\Workflow.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\WorkflowAction.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DatabBases\WorkflowStep.cs">
+      <DependentUpon>SFA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MetaData\AreaMetaData.cs" />
+    <Compile Include="MetaData\AttributeMetaData.cs" />
+    <Compile Include="MetaData\BankDepositMetaData.cs" />
+    <Compile Include="MetaData\BankDepositsMetaData.cs" />
+    <Compile Include="MetaData\BannerMetaData.cs" />
+    <Compile Include="MetaData\BrandMetaData.cs" />
+    <Compile Include="MetaData\BundelItemMetaData.cs" />
+    <Compile Include="MetaData\CustomerMetaData.cs" />
+    <Compile Include="MetaData\CustomerTypeMetaData.cs" />
+    <Compile Include="MetaData\GovernrateMetaData.cs" />
+    <Compile Include="MetaData\ItemCategoryMetaData.cs" />
+    <Compile Include="MetaData\ItemMetaData.cs" />
+    <Compile Include="MetaData\PartnerMetaData.cs" />
+    <Compile Include="MetaData\RegionMetaData.cs" />
+    <Compile Include="MetaData\SalesDetialMetadata.cs" />
+    <Compile Include="MetaData\SalesOrderMetaData.cs" />
+    <Compile Include="MetaData\WharhousesMetaData.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
+    <EntityDeploy Include="DatabBases\SFA.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>SFA.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="DatabBases\SFA.edmx.diagram">
+      <DependentUpon>SFA.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Content Include="DatabBases\SFA.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SFA.edmx</DependentUpon>
+      <LastGenOutput>SFA.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="DatabBases\SFA.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SFA.edmx</DependentUpon>
+      <LastGenOutput>SFA.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+</Project>

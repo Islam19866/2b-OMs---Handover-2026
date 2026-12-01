@@ -1,0 +1,97 @@
+﻿@model IEnumerable<Injaz.Ordering.Context.DatabBases.Banner>
+
+@{
+    ViewBag.Title = "Index";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "Banners";
+    ViewBag.View = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<p>
+    <a href="@Url.Action("Create")" class="btn btn-round btn-primary " data-toggle="tooltip" title="Add"> <i class="glyphicon glyphicon-plus"></i> Add</a>
+</p>
+
+                <table class="table table-striped table-bordered table-hover dataTable no-footer grid" id="banner_tbl" role="grid" aria-describedby="sample_2_info">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Name)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.NameAr)
+                            </th>
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.Description)
+                            </th>
+                            <th>
+                                Brand Name
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Image)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProductId)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CategoryId)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Image)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.IsActive)
+                            </th>
+
+
+                            <th></th>
+                        </tr>
+                    <tbody id="GridBody">
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.NameAr)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Description)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Brand.Name)
+                                </td>
+                                <td>
+                                    <a href="@Url.Action("PreviewImage", new { image = item.Image })" title="Preview Image" class="links">
+
+                                        <img src="@Url.Content(item.Image)" alt="Image Preview" style="width: 150px; " />
+                                    </a>
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ProductId)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CategoryId)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.IsActive)
+                                </td>
+
+
+
+                                <td>
+                                    <a href="@Url.Action("Edit",new { id=item.Id })" class="btn btn-round btn-info " data-toggle="tooltip" title="Edit"> <i class="glyphicon glyphicon-edit"></i> Edit</a>
+
+                                    @*<a href="@Url.Action("Delete",new { id=item.Code })" class="btn btn-round btn-info modal-link" data-toggle="tooltip" title="حذف"> <i class="glyphicon glyphicon-edit"></i> حذف</a>*@
+
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                

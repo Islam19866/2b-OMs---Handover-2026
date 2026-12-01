@@ -1,0 +1,60 @@
+﻿@model Injaz.Ordering.Context.DatabBases.ItemImage
+@{
+    ViewBag.Title = "AddImage";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "Items";
+    ViewBag.View = "AddImage";
+}
+
+@using (Html.BeginForm("AddImage", "Items", new { id = @ViewBag.id }, FormMethod.Post,
+                                                                    new { enctype = "multipart/form-data" }))
+{
+    <div>
+
+        Image<br />
+        <div class="form-group">
+
+            <div class="col-md-12">
+
+                @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label" })
+
+                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+
+            <div class="col-md-12">
+
+                @Html.LabelFor(model => model.NameAr, htmlAttributes: new { @class = "control-label" })
+
+                @Html.EditorFor(model => model.NameAr, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.NameAr, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+
+            <div class="col-md-12">
+
+                @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label" })
+
+                @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+           
+            <div class="col-md-12">
+                <div class="checkbox">
+                    @Html.LabelFor(model => model.IsTopImage, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.IsTopImage)
+                    @Html.ValidationMessageFor(model => model.IsTopImage, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <input type="file" name="file" id="file" style="width: 100%;" /> <br />
+        <input type="submit" value="Upload" class="submit" />
+    </div>
+}

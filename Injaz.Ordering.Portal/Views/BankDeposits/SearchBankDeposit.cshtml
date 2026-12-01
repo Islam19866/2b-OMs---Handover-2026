@@ -1,0 +1,108 @@
+﻿@model Injaz.Ordering.BusinessLayer.Dtos.BankDepositDto
+@{
+    ViewBag.Title = "SearchBankDeposit";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "BankDeposits";
+    ViewBag.View = "SearchBankDeposit";
+    ViewBag.Logo = "";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="x_title">
+    <h2>Search BankDeposit</h2>
+
+    <div class="clearfix"></div>
+</div>
+
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+@using (Ajax.BeginForm("SearchBankDepositSubmit", new AjaxOptions
+{
+    OnBegin = "Begin",
+    OnComplete = "Complete",
+    UpdateTargetId = "result"
+}))
+{
+
+
+
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <div class="col-md-10">
+                <div class="form-group">
+
+                    <label class="control-label">Partner</label>
+                    @Html.DropDownList("PartnerId", (SelectList)ViewBag.Partners, "Select Partner...", new { @class = "form-control js-example-basic-single" })
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="col-md-10">
+                <div class="form-group">
+                    <label class="control-label">IsPosted</label>
+                    <div class="checkbox">
+                        @Html.EditorFor(model => model.IsPosted)
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+   
+
+
+    <div class="form-group">
+        <div class="col-md-12 text-center">
+            <br />
+            <br />
+            <div class="ln_solid"></div>
+            <button type="submit" class="btn btn-success  ">Search</button>
+        </div>
+    </div>
+
+    <br />
+
+
+    <div id="loading" class="col-md-12 text-center">
+        <div id="loadDiv">
+            <img src="~/Content/images/ajax-loader.gif" width="200" />
+        </div>
+    </div>
+
+    <div class="row" id="result">
+
+    </div>
+
+
+
+
+    @section scripts{
+
+        <script>
+        $(document).ready(function () {
+
+            $("#loadDiv").hide();
+
+        })
+
+        function Begin() {
+            $("#loadDiv").show();
+        }
+
+        function Complete() {
+            $("#loadDiv").hide();
+        }
+        </script>
+    }
+}

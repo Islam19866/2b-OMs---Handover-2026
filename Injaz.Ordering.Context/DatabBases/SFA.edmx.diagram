@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="9c2342168ea14a678d6381d5a70a2175" Name="Diagram1" ZoomLevel="61">
+        <EntityTypeShape EntityType="SFAModel.ActionReason" Width="1.5" PointX="7.5" PointY="84.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.ActionsLog" Width="1.5" PointX="9.75" PointY="85.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Advertisement" Width="1.5" PointX="15" PointY="73.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.ApplicationConfig" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.ApplicationConfig1" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.AppSetting" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Area" Width="1.5" PointX="11.25" PointY="49.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.AspNetRole" Width="1.5" PointX="3" PointY="59.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.AspNetUserClaim" Width="1.5" PointX="7.5" PointY="53.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.AspNetUserLogin" Width="1.5" PointX="7.5" PointY="56.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.AspNetUser" Width="1.5" PointX="5.25" PointY="59.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Attribute" Width="1.5" PointX="17.75" PointY="88.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.BankDeposit" Width="1.5" PointX="7.5" PointY="63.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Bank" Width="1.5" PointX="5.25" PointY="56" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Banner" Width="1.5" PointX="9.75" PointY="64.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Brand" Width="1.5" PointX="7.5" PointY="68" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.BundelItem" Width="1.5" PointX="15" PointY="83.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.CancelReason" Width="1.5" PointX="2.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.CompensationLineResult" Width="1.5" PointX="22.25" PointY="66.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.CompensationLine" Width="1.5" PointX="20" PointY="78.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Compensation" Width="1.5" PointX="7.5" PointY="72.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Coupon" Width="1.5" PointX="12.5" PointY="64.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.CreditNote" Width="1.5" PointX="10.5" PointY="59.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.CustomerTransaction" Width="1.5" PointX="15.75" PointY="62" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.CustomerTransactionType" Width="1.5" PointX="13.5" PointY="51.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.CustomerType" Width="1.5" PointX="11.25" PointY="55.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.CustTmp" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.DataLog" Width="1.5" PointX="4.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.DealCondition" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Deal" Width="1.5" PointX="9.75" PointY="78.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.DealsResult" Width="1.5" PointX="6.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.DealType" Width="1.5" PointX="7.5" PointY="99.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.DeliveryStatus" Width="1.5" PointX="7.5" PointY="102.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.DiscountType" Width="1.5" PointX="17.75" PointY="92.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.ExceptionLog" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Governrate" Width="1.5" PointX="9" PointY="49.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.ItemCategory" Width="1.5" PointX="7.5" PointY="106" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.ItemColor" Width="1.5" PointX="2.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.ItemDiscount" Width="1.5" PointX="20" PointY="84.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.ItemImage" Width="1.5" PointX="15" PointY="67.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.ItemModel" Width="1.5" PointX="4.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.ItemScoring" Width="1.5" PointX="6.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.ItemTemp" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Menu" Width="1.5" PointX="10" PointY="69" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Notification" Width="1.5" PointX="8.75" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Partner" Width="1.5" PointX="3" PointY="63.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.PriceList" Width="1.5" PointX="15" PointY="99.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Region" Width="1.5" PointX="6.75" PointY="49.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.RequestLog" Width="1.5" PointX="8.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.RequestLog1" Width="1.5" PointX="8.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.RolesAction" Width="1.5" PointX="9.75" PointY="73.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.SalesDetial" Width="1.5" PointX="23" PointY="80.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.SalesOrder" Width="1.5" PointX="17.75" PointY="79" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.SalesStatus" Width="1.5" PointX="7.5" PointY="110.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.SubMenu" Width="1.5" PointX="12.25" PointY="68.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.TargetCustomer" Width="1.5" PointX="17.75" PointY="71.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.TargetGroup" Width="1.5" PointX="9.75" PointY="92.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.TargetIncentive" Width="1.5" PointX="12" PointY="72.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.TargetSalesPerson" Width="1.5" PointX="15" PointY="76.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.TargetStatus" Width="1.5" PointX="7.5" PointY="126.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.TargetType" Width="1.5" PointX="15.5" PointY="87.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.TransTemp" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.UserFavourite" Width="1.5" PointX="0.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Warehouse" Width="1.5" PointX="0.75" PointY="64.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.WarehouseStock" Width="1.5" PointX="20" PointY="74.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.WarehouseTransaction" Width="1.5" PointX="18" PointY="67.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.WarehouseTransactionType" Width="1.5" PointX="15.75" PointY="58.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.WorkflowAction" Width="1.5" PointX="7.5" PointY="87.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Workflow" Width="1.5" PointX="7.5" PointY="116" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.WorkflowStep" Width="1.5" PointX="9.75" PointY="111.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.cust10032022" Width="1.5" PointX="2.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.customersBackup0903" Width="1.5" PointX="10.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.CustomersCopy" Width="1.5" PointX="4.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.DuplicateTransaction" Width="1.5" PointX="10.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.DuplicateTransactions2" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Items05102021" Width="1.5" PointX="12.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.items4012021" Width="1.5" PointX="12.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.partner2" Width="1.5" PointX="14.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.salesDetials_Copy" Width="1.5" PointX="14.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.Salesleorder_Copy" Width="1.5" PointX="6.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.warehousestoccopy" Width="1.5" PointX="8.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.whstockbukup1708" Width="1.5" PointX="14.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFAModel.WF_Steps" Width="1.5" PointX="14.75" PointY="14.75" IsExpanded="true" />
+        <AssociationConnector Association="SFAModel.FK_ActionsLogs_ActionReasons" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_ActionsLogs_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_ActionsLogs_SalesStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_ActionsLogs_SalesStatuses1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_ActionsLogs_WorkflowActions" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Areas_Governrates" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_RolesAction_AspNetRoles" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_AspNetUsers_Partners1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_BankDeposits_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_BankDeposits_AspNetUsers1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Banners_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Banners_AspNetUsers1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Brands_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Brands_AspNetUsers1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Compensations_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Compensations_AspNetUsers1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Coupons_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_CreditNotes_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_CreditNotes_AspNetUsers1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_CustomerTransactions_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Deals_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_DealTypes_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_DeliveryStatuses_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_ItemCategories_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_ItemCategories_AspNetUsers1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_ItemImages_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_ItemImages_AspNetUsers1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Partners_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Partners_AspNetUsers1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_SalesOrder_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_SalesOrder_AssignedUser" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_SalesStatuses_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_SalesStatuses_AspNetUsers1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetCustomers_ModifiedBy" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetDetails_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetDetails_ModifiedBy" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetGroups_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetGroups_AspNetUsers1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetIncentives_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetStatuses_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetStatuses_AspNetUsers1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_WarehouseTransactions_AspNetUsers" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_BankDeposits_Banks" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_BankDeposits_Partners" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Banners_Brands" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_CompensationLineResults_CompensationLines" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_CompensationLines_Compensations" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_SalesOrder_Coupons" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_CreditNotes_TargetGroups" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_CustomerTransactions_CustomerTransactionTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Deals_DealTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_SalesOrder_DeliveryStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_ItemDiscounts_DiscountType" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Governrates_Regions" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_SubMenus_Menus" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_Partners_Warehouses" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_SalesOrder_Partners" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_PriceLists_PriceLists" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_RolesAction_WorkflowActions" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_SalesDetials_SalesOrder" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_SalesOrder_SalesStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_SalesOrder_Warehouses" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_WorkflowSteps_SalesStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_WorkflowSteps_SalesStatuses1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetCustomers_TargetGroups" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetCustomers_TargetTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetGroups_TargetStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetIncentives_TargetGroups" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetSalesPersons_TargetGroups" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_TargetDetails_TargetTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_WarehouseStock_Warehouses" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_WarehouseTransactions_Warehouses" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_WarehouseTransactions_WarehouseTransactionTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.FK_WorkflowSteps_Workflows" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.AspNetUserRoles" ManuallyRouted="false" />
+        <AssociationConnector Association="SFAModel.RoleMenus" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="SFAModel.Customer" Width="1.5" PointX="13.5" PointY="54.375" />
+        <AssociationConnector Association="SFAModel.FK_Customers_Areas" />
+        <AssociationConnector Association="SFAModel.FK_AspNetUsers_Customers" />
+        <AssociationConnector Association="SFAModel.FK_Customers_AspNetUsers" />
+        <AssociationConnector Association="SFAModel.FK_Customers_AspNetUsers1" />
+        <AssociationConnector Association="SFAModel.FK_Customers_AspNetUsers2" />
+        <AssociationConnector Association="SFAModel.FK_CompensationLineResults_Customers" />
+        <AssociationConnector Association="SFAModel.FK_Coupons_Customers" />
+        <AssociationConnector Association="SFAModel.FK_CreditNotes_Customers" />
+        <AssociationConnector Association="SFAModel.FK_Customers_CustomerTypes" />
+        <AssociationConnector Association="SFAModel.FK_Customers_Governrates" />
+        <AssociationConnector Association="SFAModel.FK_Customers_Partners" />
+        <AssociationConnector Association="SFAModel.FK_Customers_Regions" />
+        <AssociationConnector Association="SFAModel.FK_CustomerTransactions_Customers" />
+        <AssociationConnector Association="SFAModel.FK_SalesOrder_Customers" />
+        <AssociationConnector Association="SFAModel.FK_TargetCustomers_Customers" />
+        <EntityTypeShape EntityType="SFAModel.ItemAttribute" Width="1.5" PointX="15" PointY="91.5" />
+        <EntityTypeShape EntityType="SFAModel.Item" Width="1.5" PointX="12.75" PointY="77.375" />
+        <AssociationConnector Association="SFAModel.FK_Advertisements_Items" />
+        <AssociationConnector Association="SFAModel.FK_Items_AspNetUsers" />
+        <AssociationConnector Association="SFAModel.FK_Items_AspNetUsers1" />
+        <AssociationConnector Association="SFAModel.FK_Items_Brands" />
+        <AssociationConnector Association="SFAModel.FK_BundelItems_Items" />
+        <AssociationConnector Association="SFAModel.FK_BundelItems_Items1" />
+        <AssociationConnector Association="SFAModel.FK_CompensationLines_Items" />
+        <AssociationConnector Association="SFAModel.FK_ItemAttributes_Items" />
+        <AssociationConnector Association="SFAModel.FK_Items_ItemCategories" />
+        <AssociationConnector Association="SFAModel.FK_ItemDiscounts_Items" />
+        <AssociationConnector Association="SFAModel.FK_ItemImages_Items" />
+        <AssociationConnector Association="SFAModel.FK_PriceLists_Items" />
+        <AssociationConnector Association="SFAModel.FK_SalesDetials_SalesDetials" />
+        <AssociationConnector Association="SFAModel.FK_WarehouseStock_Items" />
+        <AssociationConnector Association="SFAModel.FK_WarehouseTransactions_Items" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

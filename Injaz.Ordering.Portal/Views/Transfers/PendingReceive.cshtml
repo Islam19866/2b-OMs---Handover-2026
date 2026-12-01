@@ -1,0 +1,19 @@
+﻿@model IEnumerable<Injaz.Ordering.BusinessLayer.Models.Transfer>
+
+@{
+    ViewBag.Title = "PendingReceive";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Receive Transfers</h2>
+
+@foreach (var item in Model)
+{
+
+    @Html.DisplayFor(model => item);
+    <a href="@Url.Action("Receive",new { TransferNo=item.TransferNo })" class="btn btn-round btn-info "> Receive </a>
+
+    <hr />
+    <hr />
+}
+

@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Injaz.Ordering.Context.DatabBases.Region>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "Regions";
+    ViewBag.View = "Index";
+ 
+}
+
+
+
+<p>
+    <a href="@Url.Action("Create")" class="btn btn-round btn-primary " data-toggle="tooltip" title="Add"> <i class="glyphicon glyphicon-plus"></i> Add</a>
+</p>
+<table class="table table-striped table-bordered table-hover dataTable no-footer grid">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsActive)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IsActive)
+                </td>
+                <td>
+                    <a href="@Url.Action("Edit",new { id=item.Id })" class="btn btn-round btn-info " data-toggle="tooltip" title="Edit"> <i class="glyphicon glyphicon-edit"></i> Edit</a>|
+                    <a href="@Url.Action("Details",new { id=item.Id })" class="btn btn-round btn-info " data-toggle="tooltip" title="Details"> <i class="glyphicon glyphicon-"></i> Details</a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

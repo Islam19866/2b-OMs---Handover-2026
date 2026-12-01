@@ -1,0 +1,67 @@
+﻿@model Injaz.Ordering.Context.DatabBases.TargetIncentive
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>TargetIncentive</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.ValueFrom)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ValueFrom)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ValueTo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ValueTo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Amount)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Amount)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CreatedDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.AspNetUser.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AspNetUser.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TargetGroup.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TargetGroup.Name)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

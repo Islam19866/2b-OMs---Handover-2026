@@ -1,0 +1,93 @@
+﻿@model Injaz.Ordering.Context.DatabBases.BankDeposit
+
+@{
+    ViewBag.Title = "Details";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.View = "Details";
+    ViewBag.Controller = "BankDeposits";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<h2>Details</h2>
+
+<div>
+    <h4>BankDeposit</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CreatedDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Bank)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Bank.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Amount)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Amount)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IsPosted)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IsPosted)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PostedDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PostedDate)
+        </dd>
+
+        <dt>
+           Created By
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AspNetUser.Name)
+        </dd>
+
+        <dt>
+          Posted By
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AspNetUser1.Name)
+        </dd>
+
+        <dt>
+            Partner
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Partner.Name)
+        </dd>
+
+    </dl>
+</div>
+

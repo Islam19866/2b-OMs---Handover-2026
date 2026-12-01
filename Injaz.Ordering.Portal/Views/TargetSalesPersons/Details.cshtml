@@ -1,0 +1,131 @@
+﻿@model Injaz.Ordering.Context.DatabBases.TargetSalesPerson
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>TargetSalesPerson</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.TargetYear)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TargetYear)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TargetMonth)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TargetMonth)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ItemScope)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ItemScope)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ItemValue)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ItemValue)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.RequiredValue)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RequiredValue)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.AcheivedValue)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AcheivedValue)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CreatedDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedBy)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CreatedBy)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ModifiedDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ModifiedDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IsClosed)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IsClosed)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ClosedDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ClosedDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.AspNetUser.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AspNetUser.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.AspNetUser1.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AspNetUser1.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TargetType1.Code)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TargetType1.Code)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

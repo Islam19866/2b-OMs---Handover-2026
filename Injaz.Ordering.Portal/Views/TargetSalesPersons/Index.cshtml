@@ -1,0 +1,112 @@
+﻿@model IEnumerable<Injaz.Ordering.Context.DatabBases.TargetSalesPerson>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.TargetYear)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TargetMonth)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ItemScope)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ItemValue)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RequiredValue)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AcheivedValue)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreatedBy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ModifiedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsClosed)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ClosedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AspNetUser.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AspNetUser1.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TargetType1.Code)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.TargetYear)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TargetMonth)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ItemScope)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ItemValue)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.RequiredValue)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.AcheivedValue)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CreatedDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CreatedBy)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ModifiedDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsClosed)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ClosedDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.AspNetUser.Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.AspNetUser1.Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TargetType1.Code)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.Id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.Id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Id })
+        </td>
+    </tr>
+}
+
+</table>

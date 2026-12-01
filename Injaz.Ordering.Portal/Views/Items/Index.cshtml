@@ -1,0 +1,272 @@
+﻿@model Injaz.Ordering.BusinessLayer.Dtos.SearchItem
+@{
+    ViewBag.Title = "Items";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "Items";
+    ViewBag.View = "Index";
+    ViewBag.Logo = "";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="x_title">
+    <h2>Items</h2>
+    <div class="clearfix"></div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            <label class="control-label">Search (Code, Name, or NameAr)</label>
+            <input type="text" id="searchText" class="form-control" placeholder="Enter code, name, or Arabic name to search..." />
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label">Brand</label>
+                @Html.DropDownList("BrandId", (SelectList)ViewBag.Brands, "Select Brand...", new { @class = "form-control js-example-basic-single", id = "searchBrandId" })
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label">Category</label>
+                @Html.DropDownList("CategoryId", (SelectList)ViewBag.Categories, "Select Category...", new { @class = "form-control js-example-basic-single", id = "searchCategoryId" })
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label">IsActive</label>
+                <div class="checkbox">
+                    <input type="checkbox" id="searchIsActive" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label">IsBundle</label>
+                <div class="checkbox">
+                    <input type="checkbox" id="searchIsBundle" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="form-group">
+    <div class="text-center">
+
+        <button type="button" id="btnSearch" class="btn btn-success">Search</button>
+    </div>
+</div>
+<br />
+<hr />
+
+<br /><br /><br />
+
+<div class="row">
+    <div class="col-md-12">
+        <table class="table table-bordered table-hover no-footer" id="items_tbl" role="grid" aria-describedby="sample_2_info" width="100%">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>NameAr</th>
+                    <th>TagName</th>
+                    <th>Price</th>
+                    <th>Brand Name</th>
+                    <th>Model</th>
+                    <th>Category Name</th>
+                    <th>IsActive</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        var table = null;
+        var tableInitialized = false;
+
+        function initializeDataTable() {
+            if (tableInitialized) {
+                table.ajax.reload();
+                return;
+            }
+
+            table = $('#items_tbl').DataTable({
+                "processing": true,
+                "serverSide": true,
+                "ajax": {
+                    "url": "@Url.Action("IndexPaged", "Items")",
+                    "type": "POST",
+                    "data": function (d) {
+                        d.BrandId = $("#searchBrandId").val() || null;
+                        d.CategoryId = $("#searchCategoryId").val() || null;
+                        var isActiveChecked = $("#searchIsActive").is(":checked");
+                        d.IsActive = isActiveChecked ? "true" : null;
+                        var isBundleChecked = $("#searchIsBundle").is(":checked");
+                        d.IsBundle = isBundleChecked ? "true" : null;
+                        var searchText = $("#searchText").val();
+                        d.SearchText = searchText && searchText.trim() ? searchText.trim() : null;
+                    },
+                    "error": function (xhr, error, thrown) {
+                        console.log("DataTables Error:", error);
+                        console.log("Response:", xhr.responseText);
+                        var errorMsg = "Error loading data";
+                        try {
+                            var response = JSON.parse(xhr.responseText);
+                            if (response.error) {
+                                errorMsg = response.error;
+                            }
+                        } catch (e) {
+                            if (xhr.responseText) {
+                                errorMsg = xhr.responseText.substring(0, 200);
+                            } else {
+                                errorMsg = error;
+                            }
+                        }
+                        alert(errorMsg);
+                    }
+                },
+                "columns": [
+                    { "data": "Code" },
+                    { "data": "Name" },
+                    { "data": "NameAr" },
+                    { "data": "TagName" },
+                    { "data": "Price" },
+                    { "data": "BrandName" },
+                    { "data": "Model" },
+                    { "data": "CategoryName" },
+                    {
+                        "data": "IsActive",
+                        "render": function (data) {
+                            return data ? "Yes" : "No";
+                        }
+                    },
+                    {
+                        "data": null,
+                        "orderable": false,
+                        "render": function (data, type, row) {
+                            var editBtn = '<a href="@Url.Action("Edit", "Items")?id=' + row.Code + '" class="btn btn-round btn-info" data-toggle="tooltip" title="Edit"><i class="glyphicon glyphicon-edit"></i> Edit</a>';
+                            var detailsBtn = '<a href="@Url.Action("ItemDetails", "Items")?code=' + row.Code + '" class="btn btn-round btn-success" data-toggle="tooltip" title="Details"><i class="glyphicon glyphicon-eye-open"></i> Details</a>';
+                            var integrateBtn = '<a href="@Url.Action("IntegrateItem", "Items")?ItemCode=' + row.Code + '" class="btn btn-round btn-set" data-toggle="tooltip" title="IntegrateItem"><i class="glyphicon glyphicon-send"></i></a>';
+                            var bundleBtn = '';
+                            if (row.IsBundle) {
+                                bundleBtn = '<a href="@Url.Action("Index", "BundelItems")?code=' + row.Code + '" class="btn btn-round btn-success" data-toggle="tooltip" title="Bundle Items"><i class="glyphicon glyphicon-eye-open"></i> Bundle Items</a>';
+                            }
+                            return editBtn + ' ' + detailsBtn + ' ' + integrateBtn + ' ' + bundleBtn;
+                        }
+                    }
+                ],
+                "dom": 'Brtip',
+                "buttons": [
+                    {
+                        text: 'CSV',
+                        action: function (e, dt, node, config) {
+                            exportAllItems('csv');
+                        }
+                    },
+                    {
+                        text: 'Excel',
+                        action: function (e, dt, node, config) {
+                            exportAllItems('excel');
+                        }
+                    },
+                    {
+                        text: 'PDF',
+                        action: function (e, dt, node, config) {
+                            exportAllItems('pdf');
+                        }
+                    },
+                    'print',
+                    'copy'
+                ],
+                "scrollX": true,
+                "pageLength": 10
+            });
+
+            tableInitialized = true;
+        }
+
+        // Pre-generate export URLs
+        var exportUrls = {
+            csv: '@Url.Action("ExportToCsv", "Items")',
+            excel: '@Url.Action("ExportToExcel", "Items")',
+            pdf: '@Url.Action("ExportToPdf", "Items")'
+        };
+
+        function exportAllItems(format) {
+            // Get current search filters
+            var actionUrl = exportUrls[format] || exportUrls.csv;
+            var form = $('<form>', {
+                'method': 'POST',
+                'action': actionUrl
+            });
+
+            var brandId = $("#searchBrandId").val();
+            if (brandId) {
+                form.append($('<input>', { 'type': 'hidden', 'name': 'BrandId', 'value': brandId }));
+            }
+
+            var categoryId = $("#searchCategoryId").val();
+            if (categoryId) {
+                form.append($('<input>', { 'type': 'hidden', 'name': 'CategoryId', 'value': categoryId }));
+            }
+
+            var isActiveChecked = $("#searchIsActive").is(":checked");
+            if (isActiveChecked) {
+                form.append($('<input>', { 'type': 'hidden', 'name': 'IsActive', 'value': 'true' }));
+            }
+
+            var isBundleChecked = $("#searchIsBundle").is(":checked");
+            if (isBundleChecked) {
+                form.append($('<input>', { 'type': 'hidden', 'name': 'IsBundle', 'value': 'true' }));
+            }
+
+            var searchText = $("#searchText").val();
+            if (searchText && searchText.trim()) {
+                form.append($('<input>', { 'type': 'hidden', 'name': 'SearchText', 'value': searchText.trim() }));
+            }
+
+            // Add anti-forgery token if available
+            var token = $('input[name="__RequestVerificationToken"]').val();
+            if (token) {
+                form.append($('<input>', { 'type': 'hidden', 'name': '__RequestVerificationToken', 'value': token }));
+            }
+
+            $('body').append(form);
+            form.submit();
+            form.remove();
+        }
+
+        $(document).ready(function () {
+            $("#btnSearch").click(function () {
+                initializeDataTable();
+            });
+
+            // Allow Enter key to trigger search
+            $("#searchText").keypress(function (e) {
+                if (e.which === 13) { // Enter key
+                    e.preventDefault();
+                    initializeDataTable();
+                }
+            });
+        });
+    </script>
+}

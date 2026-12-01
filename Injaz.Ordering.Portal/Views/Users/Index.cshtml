@@ -1,0 +1,182 @@
+﻿@model IEnumerable<Injaz.Ordering.BusinessLayer.Dtos.AccountModel>
+
+@{
+    ViewBag.Title = "Index";
+    ViewBag.UserName = HttpContext.Current.User.Identity.Name;
+    ViewBag.Controller = "Users";
+    ViewBag.View = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+ <div class="x_title">
+  
+      
+        <div class="clearfix"></div>
+  </div>
+  <div class="x_content">
+
+<p>
+<a href="@Url.Action("Create")" class="btn btn-round btn-primary" data-toggle="tooltip" title="Create New"> <i class="glyphicon glyphicon-plus"></i> New</a>
+</p>
+
+
+
+<table  class="table grid table-striped table-bordered dt-responsive nowrap dataTable no-footer dtr-inline">
+  
+    <thead>
+        <tr>
+            <th>
+                Name
+            </th>
+            <th>
+                Email
+            </th>
+
+            <th>
+                Mobile
+            </th>
+
+            <th>
+                User Name
+            </th>
+
+            <th>
+                Partner
+            </th>
+            <th>
+                Customer
+            </th>
+            <th>
+
+            </th>
+            @*<th>
+            AssignRoles
+        </th>*@
+            <th>
+
+            </th>
+            <th>
+
+            </th>
+            <th>
+
+            </th>
+
+        </tr>
+    </thead>
+    
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.PhoneNumber)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.UserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PartnerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerName)
+            </td>
+            <td width="5%">
+                <a href="@Url.Action("ResetPassword",new { id=item.Id })" class="btn btn-round btn-warning" data-toggle="tooltip" title=" Change Password"> <i class="glyphicon glyphicon-lock"></i>  Change Password</a>
+            </td>
+
+            @*<td width="5%">
+            <a href="@Url.Action("AssignWarehouses",new { Username=item.UserName })" class="btn btn-round btn-warning modal-link" data-toggle="tooltip" title="مخازن"> <i class="glyphicon glyphicon-lock"></i> مخازن</a>
+        </td>*@
+
+            <td width="5%">
+                <a href="@Url.Action("Edit",new { id=item.Id })" class="btn btn-round btn-info" data-toggle="tooltip" title="Edit"> <i class="glyphicon glyphicon-edit"></i> Edit</a>
+            </td>
+            @*<td width="5%">
+            <a href="@Url.Action("Details",new { id=item.Id })" class="btn btn-round btn-success modal-link" data-toggle="tooltip" title="Details"> <i class="glyphicon glyphicon-eye-open"></i> </a>
+
+        </td>*@
+
+            <td width="5%">
+                <a href="@Url.Action("AssignRoles",new { Username=item.UserName })" class="btn btn-round btn-warning" data-toggle="tooltip" title="Permissions"> <i class="glyphicon glyphicon-lock"></i> Permissions</a>
+            </td>
+
+            <td width="5%">
+                @*<a href="@Url.Action("Delete",new { Username=item.UserName })" class="btn btn-round btn-danger modal-link" data-toggle="tooltip" title="حذف"> <i class="glyphicon glyphicon-trash"></i> حذف</a>*@
+                @if (item.Active.HasValue && item.Active.Value)
+                {
+                    <a href="@Url.Action("Activate",new { id=item.Id ,active = false })" class="btn btn-round btn-danger" data-toggle="tooltip" title="DeActivate"> <i class="glyphicon glyphicon-trash"></i>DeActivate</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Activate",new { id=item.Id , active = true })" class="btn btn-round btn-success" data-toggle="tooltip" title="Activate"> <i class="glyphicon glyphicon-save"></i>Activate</a>
+                }
+            </td>
+
+
+        </tr>
+        }
+    </tbody>
+
+
+
+</table>
+
+</div>
+
+@*<div class="modal fade" id="modal-container" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+
+    </div>
+</div>
+</div>
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script type="text/javascript" src="~/Content/assets/admin/pages/scripts/table-advanced.js"></script>
+<script>
+    $(function () {
+        // Initialize numeric spinner input boxes
+        //$(".numeric-spinner").spinedit();
+        // Initialize modal dialog
+        // attach modal-container bootstrap attributes to links with .modal-link class.
+        // when a link is clicked with these attributes, bootstrap will display the href content in a modal dialog.
+        $('body').on('click', '.modal-link', function (e) {
+            debugger;
+            e.preventDefault();
+            $(this).attr('data-target', '#modal-container');
+            $(this).attr('data-toggle', 'modal');
+        });
+        // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+        $('body').on('click', '.modal-close-btn', function () {
+            debugger;
+            $('#modal-container').modal('hide');
+        });
+        //clear modal cache, so that new content can be loaded
+        $('#modal-container').on('hidden.bs.modal', function () {
+            debugger;
+            $(this).removeData('bs.modal');
+        });
+        $('#CancelModal').on('click', function () {
+            debugger;
+            return false;
+        });
+
+        //$('#modal-container').on('shown.bs.modal', function () {
+        //    $(this).find('.modal-dialog').css({
+        //        width: 'auto',
+        //        height: 'auto',
+        //        'max-height': '100%'
+        //    });
+        //});
+    });
+</script>*@

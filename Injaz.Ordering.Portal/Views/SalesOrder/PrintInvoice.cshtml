@@ -1,0 +1,226 @@
+﻿
+@model Injaz.Ordering.Context.DatabBases.SalesOrder
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+   
+</head>
+<body align="center">
+    <h2 align="center">Invoice No- @Model.DeliverNumber</h2>
+    <div>
+
+        <hr />
+        <table style=" margin-left: auto; margin-right: auto;" border="1">
+            <tbody>
+                <tr>
+
+                    <td style=" text-align: left;"><strong>Sales Order No</strong></td>
+                    <td style="text-align: left;">@Model.SalesNumber</td>
+
+
+
+                </tr>
+                <tr>
+
+                    <td style=" text-align: left;"><strong>Customer Code</strong></td>
+                    <td style="text-align: left;">@Model.Customer.Code</td>
+
+
+
+                </tr>
+                <tr>
+
+                    <td style=" text-align: left;"><strong>Customer Name</strong></td>
+                    <td style="text-align: left;">@Model.Customer.ShopName</td>
+
+
+
+                </tr>
+                <tr>
+
+                    <td style=" text-align: left;"><strong>Customer Adress</strong></td>
+                    <td style="text-align: left;">@Model.Customer.Address</td>
+
+
+
+                </tr>
+                <tr>
+
+                    <td style=" text-align: left;"><strong> Customer Refrence</strong></td>
+                    <td style="text-align: left;">@Model.Customer.Id</td>
+
+
+
+                </tr>
+                <tr>
+
+                    <td style=" text-align: left;"><strong> Deliverd Date</strong></td>
+                    <td style="text-align: left;">@Model.DeliveryDate</td>
+
+
+
+                </tr>
+                <tr>
+
+                    <td style=" text-align: left;"><strong> Invoice Type</strong></td>
+                    <td style="text-align: left;">@Model.InvoiceNumber</td>
+
+
+
+                </tr>
+                <tr>
+
+                    <td style=" text-align: left;"><strong> Invoice Date</strong></td>
+                    <td style="text-align: left;">@Model.InvoiceDate</td>
+
+
+
+                </tr>
+            </tbody>
+        </table>
+
+        <hr />
+
+        <table class="table table-striped table-bordered  dt-responsive nowrap  no-footer dtr-inline display nowrap border" id="salesoedersitems_tbl">
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Item Code
+                    </th>
+                    <th>
+                        Name
+                    </th>
+                    <th>
+                        Quantity
+                    </th>
+                    <th>
+                        Price
+                    </th>
+
+                    <th>
+                        Discount
+                    </th>
+                    <th>
+                        Total
+                    </th>
+
+
+
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.SalesDetials)
+            {
+                if (item.IsBundleItem == true)
+                {
+                        <tr>
+
+                            <td style='background-color:steelblue'>
+                                @Html.DisplayFor(modelItem => item.Item.Code)
+                            </td>
+                            <td style='background-color:steelblue'>
+                                @Html.DisplayFor(modelItem => item.Item.Name)
+                            </td>
+                            <td style='background-color:steelblue'>
+                                @Html.DisplayFor(modelItem => item.Qty)
+                            </td>
+                            @if (string.IsNullOrEmpty(item.BundleCode))
+                            {
+                                <td style='background-color:steelblue'>
+                                    @Html.DisplayFor(modelItem => item.Price)
+                                </td>
+                            }
+                            @if (!string.IsNullOrEmpty(item.BundleCode))
+                            {
+                                <td style='background-color:steelblue'>
+                                    -
+                                </td>
+                            }
+
+                            <td style='background-color:steelblue'>
+                                @Html.DisplayFor(modelItem => item.Discount)
+                            </td>
+                            <td style='background-color:steelblue'>
+                                @Html.DisplayFor(modelItem => item.Total)
+                            </td>
+
+                        </tr>
+                    }
+                    if (item.IsBundleItem == false)
+                    {
+                        <tr>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Item.Code)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Item.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Qty)
+                            </td>
+                            @if (string.IsNullOrEmpty(item.BundleCode))
+                            {
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Price)
+                                </td>
+                            }
+
+                            @if (!string.IsNullOrEmpty(item.BundleCode))
+                            {
+                                <td>
+                                    -
+                                </td>
+                            }
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Discount)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Total)
+                            </td>
+
+                        </tr>
+                    }
+
+
+                }
+
+            </tbody>
+        </table>
+        <div align="center">
+            <span style="border:1px solid red;">Total Price =@Model.Total</span>
+            <span style="border:1px solid red;">Total Discount = @Model.Discount</span>
+            @*<span style="border:1px solid red;">Total Discount = @Model.SalesDetials.Sum(m => m.Discount)</span>*@
+        </div>
+    </div>
+
+    <button onclick="window.print()">Print </button>
+</body>
+</html>
+<style>
+
+    html, body {
+        height: 100%;
+    }
+
+    html {
+        display: table;
+        margin: auto;
+    }
+
+    body {
+        display: table-cell;
+        /*vertical-align: middle;*/
+    }
+    </style>

@@ -1,0 +1,114 @@
+﻿@model Injaz.Ordering.BusinessLayer.Models.Transfer
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Transfer Details</h2>
+
+<div>
+    <h4>Transfer</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.TransferNo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TransferNo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ShippedDate)
+        </dt>
+
+        <dd>
+            @if (Model.ShippedDate.HasValue)
+            {
+                @Model.ShippedDate.Value.ToString("MM/dd/yyyy")
+            }
+            
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ReceivedDate)
+        </dt>
+
+        <dd>
+            @if (Model.ReceivedDate.HasValue)
+            {
+                @Model.ReceivedDate.Value.ToString("MM/dd/yyyy")
+            }
+          
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FromWarehouse)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FromWarehouse)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ToWarehouse)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ToWarehouse)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Status)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Reference)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Reference)
+        </dd>
+
+    </dl>
+</div>
+
+<table class="table grid">
+    <tr>
+        <th>
+            Item Id
+        </th>
+        <th>
+            Item Name
+        </th>
+        <th>
+           Qty
+        </th>
+
+    </tr>
+
+    @foreach (var item in Model.TransferLines)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ItemId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ItemName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Qty)
+            </td>
+       
+        </tr>
+    }
+
+</table>
+<p>
+    @Html.ActionLink("Receive", "Receive", new {transferNo = Model.TransferNo}) |
+</p>
